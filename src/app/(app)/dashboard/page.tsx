@@ -15,7 +15,7 @@ export default function DashboardPage() {
   const latestEntry = moodEntries.length > 0 ? moodEntries[0] : null;
 
   return (
-    <div className="space-y-8 pt-10 md:pt-0 animation-fade-in">
+    <div className="space-y-8 pt-10 md:pt-0">
       <div>
         <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
           Welcome to Your Sanctuary

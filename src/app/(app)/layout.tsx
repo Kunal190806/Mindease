@@ -14,7 +14,7 @@ export default function AppLayout({
         <AppSidebar />
         <MobileSidebarTrigger />
         <main className="flex-1 p-4 md:p-8 overflow-auto z-10">
-            <div className="w-full h-full max-w-6xl mx-auto">
+            <div className="w-full h-full max-w-6xl mx-auto animation-fade-in">
              {children}
             </div>
         </main>
