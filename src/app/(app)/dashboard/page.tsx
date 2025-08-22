@@ -1,0 +1,70 @@
+"use client";
+
+import { MoodChart } from "@/components/mood-chart";
+import useLocalStorage from "@/hooks/use-local-storage";
+import type { MoodEntry } from "@/lib/types";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+
+export default function DashboardPage() {
+  const [moodEntries] = useLocalStorage<MoodEntry[]>("mindease-mood-entries", []);
+
+  const latestEntry = moodEntries.length > 0 ? moodEntries[0] : null;
+
+  return (
+    <div className="space-y-8 pt-10 md:pt-0">
+      <div>
+        <h1 className="text-3xl md:text-4xl font-headline font-bold text-gray-800">
+          Welcome to Your Sanctuary
+        </h1>
+        <p className="text-lg text-muted-foreground mt-2">
+          Here's a look at your mental well-being journey.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+            <MoodChart data={moodEntries} />
+        </div>
+        <div className="space-y-6">
+            <Card className="bg-primary/20 border-primary">
+                <CardHeader>
+                    <CardTitle>How are you feeling today?</CardTitle>
+                    <CardDescription>A quick check-in can make a world of difference.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button asChild className="w-full">
+                        <Link href="/journal">
+                            Add a Mood Entry
+                            <ArrowRight className="ml-2 h-4 w-4"/>
+                        </Link>
+                    </Button>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Last Entry</CardTitle>
+                    {latestEntry ? (
+                         <CardDescription>{new Date(latestEntry.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
+                    ) : (
+                        <CardDescription>No entries yet.</CardDescription>
+                    )}
+                </CardHeader>
+                <CardContent>
+                    {latestEntry ? (
+                        <div>
+                            <p className="font-semibold text-lg">{latestEntry.mood}</p>
+                            <p className="text-muted-foreground truncate">{latestEntry.notes}</p>
+                        </div>
+                    ) : (
+                       <p className="text-muted-foreground">Your most recent journal entry will appear here.</p>
+                    )}
+                </CardContent>
+            </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
