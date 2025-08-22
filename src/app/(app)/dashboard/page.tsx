@@ -15,7 +15,7 @@ export default function DashboardPage() {
   const latestEntry = moodEntries.length > 0 ? moodEntries[0] : null;
 
   return (
-    <div className="space-y-8 pt-10 md:pt-0">
+    <div className="flex flex-col items-center text-center space-y-8 pt-10 md:pt-0">
       <div>
         <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
           Welcome to Your Sanctuary
@@ -25,13 +25,13 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full max-w-5xl">
         <div className="lg:col-span-2 space-y-6">
             <MoodChart data={moodEntries} />
             <MoodCalendar data={moodEntries} />
         </div>
         <div className="space-y-6">
-            <Card className="bg-primary/10 border-primary transition-all duration-300 hover:shadow-lg">
+            <Card className="bg-primary/10 border-primary transition-all duration-300 hover:shadow-lg text-left">
                 <CardHeader>
                     <CardTitle>How are you feeling today?</CardTitle>
                     <CardDescription>A quick check-in can make a world of difference.</CardDescription>
@@ -45,7 +45,7 @@ export default function DashboardPage() {
                     </Button>
                 </CardContent>
             </Card>
-            <Card className="transition-all duration-300 hover:shadow-lg">
+            <Card className="transition-all duration-300 hover:shadow-lg text-left">
                 <CardHeader>
                     <CardTitle>Last Entry</CardTitle>
                     {latestEntry ? (
