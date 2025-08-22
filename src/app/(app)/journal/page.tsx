@@ -5,7 +5,7 @@ import useLocalStorage from "@/hooks/use-local-storage";
 import type { Mood, MoodEntry } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Smile, Frown, Meh, Angry, Heart, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -66,7 +66,7 @@ export default function JournalPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>New Entry</CardTitle>
+          <CardTitle as="h2">New Entry</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">

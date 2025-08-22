@@ -1,4 +1,9 @@
 import { BreathingTool } from "@/components/breathing-tool";
+import { type Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Breathing Exercises",
+};
 
 export default function BreathingPage() {
   return (

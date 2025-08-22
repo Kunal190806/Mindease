@@ -114,7 +114,7 @@ export default function MeditationPage() {
                     </div>
                     <CardHeader>
                         <div className="flex justify-between items-start">
-                             <CardTitle>{session.title}</CardTitle>
+                             <CardTitle as="h2" className="text-xl">{session.title}</CardTitle>
                              <Badge variant="secondary">{session.duration}</Badge>
                         </div>
                         <CardDescription>{session.description}</CardDescription>

@@ -97,7 +97,7 @@ export default function CompanionPage() {
       {suggestions && (
         <Card>
             <CardHeader>
-                <CardTitle>A Friendly Suggestion</CardTitle>
+                <CardTitle as="h2">A Friendly Suggestion</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="flex items-start space-x-4">

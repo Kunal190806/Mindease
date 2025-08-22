@@ -25,8 +25,8 @@ export default function DashboardPage() {
   const latestEntry = moodEntries.length > 0 ? moodEntries[0] : null;
 
   return (
-    <div className="flex flex-col items-center text-center space-y-8 pt-10 md:pt-0">
-      <div>
+    <div className="space-y-8 pt-10 md:pt-0">
+      <div className="text-center">
         <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
           Welcome to Your Sanctuary
         </h1>
@@ -35,7 +35,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full max-w-5xl">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full max-w-5xl mx-auto">
         <div className="lg:col-span-2 space-y-6">
             <MoodChart data={moodEntries} />
             <MoodCalendar data={moodEntries} />
@@ -43,7 +43,7 @@ export default function DashboardPage() {
         <div className="space-y-6">
             <Card className="bg-primary/10 border-primary transition-all duration-300 hover:shadow-lg text-left">
                 <CardHeader>
-                    <CardTitle>How are you feeling today?</CardTitle>
+                    <CardTitle as="h2">How are you feeling today?</CardTitle>
                     <CardDescription>A quick check-in can make a world of difference.</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -57,7 +57,7 @@ export default function DashboardPage() {
             </Card>
             <Card className="transition-all duration-300 hover:shadow-lg text-left">
                 <CardHeader>
-                    <CardTitle>Last Entry</CardTitle>
+                    <CardTitle as="h2">Last Entry</CardTitle>
                     {latestEntry ? (
                          <CardDescription>{new Date(latestEntry.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
                     ) : (

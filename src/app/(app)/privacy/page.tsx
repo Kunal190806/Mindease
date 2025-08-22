@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <CardHeader>
           <div className="flex items-center gap-4">
             <ShieldCheck className="h-8 w-8 text-primary" />
-            <CardTitle>Our Commitment to Your Privacy</CardTitle>
+            <CardTitle as="h2">Our Commitment to Your Privacy</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4 prose prose-p:text-foreground text-foreground max-w-none">
