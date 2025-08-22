@@ -1,13 +1,23 @@
 "use client";
 
-import { MoodChart } from "@/components/mood-chart";
 import useLocalStorage from "@/hooks/use-local-storage";
 import type { MoodEntry } from "@/lib/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import { MoodCalendar } from "@/components/mood-calendar";
+import { ArrowRight, Loader2 } from "lucide-react";
+import dynamic from 'next/dynamic';
+
+const MoodChart = dynamic(() => import('@/components/mood-chart').then(mod => mod.MoodChart), {
+  ssr: false,
+  loading: () => <div className="h-[358px] flex justify-center items-center"><Loader2 className="h-8 w-8 animate-spin" /></div>,
+});
+
+const MoodCalendar = dynamic(() => import('@/components/mood-calendar').then(mod => mod.MoodCalendar), {
+  ssr: false,
+  loading: () => <div className="h-[393px] flex justify-center items-center"><Loader2 className="h-8 w-8 animate-spin" /></div>,
+});
+
 
 export default function DashboardPage() {
   const [moodEntries] = useLocalStorage<MoodEntry[]>("mindease-mood-entries", []);

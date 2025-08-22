@@ -5,14 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Calendar } from "@/components/ui/calendar";
 import type { MoodEntry } from "@/lib/types";
 import { cn, getMoodColor } from '@/lib/utils';
-import { eachDayOfInterval, format, isSameDay, startOfMonth } from 'date-fns';
+import { format } from 'date-fns';
 
 interface MoodCalendarProps {
   data: MoodEntry[];
 }
 
 export function MoodCalendar({ data }: MoodCalendarProps) {
-  const [month, setMonth] = useState(startOfMonth(new Date()));
+  const [month, setMonth] = useState(new Date());
 
   const moodsByDate = data.reduce((acc, entry) => {
     const day = format(new Date(entry.date), 'yyyy-MM-dd');
@@ -66,3 +66,5 @@ export function MoodCalendar({ data }: MoodCalendarProps) {
     </Card>
   );
 }
+
+export default MoodCalendar;

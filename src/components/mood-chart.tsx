@@ -62,3 +62,5 @@ export function MoodChart({ data }: MoodChartProps) {
     </Card>
   );
 }
+
+export default MoodChart;
