@@ -127,7 +127,9 @@ export default function MeditationPage() {
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{selectedSession?.title}</DialogTitle>
-                    <DialogDescription>{selectedSession?.description}</DialogDescription>
+                    <DialogDescription>
+                        {selectedSession?.description}
+                    </DialogDescription>
                 </DialogHeader>
                 <div className="flex justify-center items-center h-40">
                     {isLoading ? (
