@@ -39,9 +39,12 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 text-primary"><path d="M12 2a10 10 0 1 0 10 10c0-4.42-4-8-4-8s-4 3.58-4 8a4 4 0 1 1-8 0c0-4.42 4-8 4-8s4 3.58 4 8z"></path></svg>
-            <h1 className="text-xl font-headline font-semibold">MindEase</h1>
+        <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 text-primary"><path d="M12 2a10 10 0 1 0 10 10c0-4.42-4-8-4-8s-4 3.58-4 8a4 4 0 1 1-8 0c0-4.42 4-8 4-8s4 3.58 4 8z"></path></svg>
+                <h1 className="text-xl font-headline font-semibold">MindEase</h1>
+            </div>
+            <ThemeSwitcher />
         </div>
       </SidebarHeader>
       <SidebarMenu>
@@ -60,11 +63,6 @@ export function AppSidebar() {
           </SidebarMenuItem>
         ))}
       </SidebarMenu>
-      <SidebarFooter>
-        <div className="flex justify-center items-center p-4">
-            <ThemeSwitcher />
-        </div>
-      </SidebarFooter>
     </Sidebar>
   );
 }
