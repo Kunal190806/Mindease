@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { MoodCalendar } from "@/components/mood-calendar";
 
 export default function DashboardPage() {
   const [moodEntries] = useLocalStorage<MoodEntry[]>("mindease-mood-entries", []);
@@ -25,8 +26,9 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6">
             <MoodChart data={moodEntries} />
+            <MoodCalendar data={moodEntries} />
         </div>
         <div className="space-y-6">
             <Card className="bg-primary/10 border-primary transition-all duration-300 hover:shadow-lg">
