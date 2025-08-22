@@ -21,6 +21,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { ThemeSwitcher } from "../theme-switcher";
 
 const menuItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -60,9 +61,9 @@ export function AppSidebar() {
         ))}
       </SidebarMenu>
       <SidebarFooter>
-        <p className="text-xs text-muted-foreground p-4 text-center">
-            Your private sanctuary for mental wellness.
-        </p>
+        <div className="flex justify-center items-center p-4">
+            <ThemeSwitcher />
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
