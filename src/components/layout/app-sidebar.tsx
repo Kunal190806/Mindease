@@ -15,6 +15,7 @@ import {
   HeartHandshake,
   Sparkles,
   Mic,
+  ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -30,6 +31,7 @@ const menuItems = [
   { href: "/gratitude", icon: HeartHandshake, label: "Gratitude" },
   { href: "/companion", icon: Sparkles, label: "AI Companion" },
   { href: "/voice-assistant", icon: Mic, label: "Voice Assistant" },
+  { href: "/privacy", icon: ShieldCheck, label: "Privacy" },
 ];
 
 export function AppSidebar() {
