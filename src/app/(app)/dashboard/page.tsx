@@ -14,9 +14,9 @@ export default function DashboardPage() {
   const latestEntry = moodEntries.length > 0 ? moodEntries[0] : null;
 
   return (
-    <div className="space-y-8 pt-10 md:pt-0">
+    <div className="space-y-8 pt-10 md:pt-0 animation-fade-in">
       <div>
-        <h1 className="text-3xl md:text-4xl font-headline font-bold text-gray-800">
+        <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
           Welcome to Your Sanctuary
         </h1>
         <p className="text-lg text-muted-foreground mt-2">
@@ -29,13 +29,13 @@ export default function DashboardPage() {
             <MoodChart data={moodEntries} />
         </div>
         <div className="space-y-6">
-            <Card className="bg-primary/20 border-primary">
+            <Card className="bg-primary/10 border-primary transition-all duration-300 hover:shadow-lg">
                 <CardHeader>
                     <CardTitle>How are you feeling today?</CardTitle>
                     <CardDescription>A quick check-in can make a world of difference.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button asChild className="w-full">
+                    <Button asChild className="w-full transition-transform duration-200 hover:scale-105">
                         <Link href="/journal">
                             Add a Mood Entry
                             <ArrowRight className="ml-2 h-4 w-4"/>
@@ -43,7 +43,7 @@ export default function DashboardPage() {
                     </Button>
                 </CardContent>
             </Card>
-            <Card>
+            <Card className="transition-all duration-300 hover:shadow-lg">
                 <CardHeader>
                     <CardTitle>Last Entry</CardTitle>
                     {latestEntry ? (
